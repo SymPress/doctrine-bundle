@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8 — 2026-11-28
+
+- Update the locked Symfony components to 8.1.12 for the November 25 security advisories.
+
 ## 1.0.7 — 2026-11-23
 
 - Keep mapped WordPress tables out of `doctrine:schema:update`,
