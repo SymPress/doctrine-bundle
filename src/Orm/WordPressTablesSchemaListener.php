@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SymPress\DoctrineBundle\Orm;
 
+use Doctrine\DBAL\Schema\Name;
 use Doctrine\DBAL\Schema\NamedObject;
 use Doctrine\ORM\Tools\Event\GenerateSchemaEventArgs;
 use SymPress\DoctrineBundle\Dbal\WordPressTablesSchemaFilter;
@@ -23,9 +24,8 @@ final class WordPressTablesSchemaListener
     {
         $schema = $args->getSchema();
         foreach ($schema->getTables() as $table) {
-            // Tables implement NamedObject from DBAL 4.4; older versions only offer getName().
-            /** @phpstan-ignore method.internalClass */
-            $name = $table instanceof NamedObject ? $table->getObjectName()->toString() : $table->getName();
+            // Dispatch through the public name interface, not DBAL 4.5's internal implementation.
+            $name = $table instanceof NamedObject ? self::objectName($table) : $table->getName();
             if (($this->filter)($name)) {
                 continue;
             }
@@ -34,5 +34,14 @@ final class WordPressTablesSchemaListener
             /** @phpstan-ignore method.deprecated */
             $schema->dropTable($name);
         }
+    }
+
+    /**
+     * @template N of Name
+     * @param NamedObject<N> $object
+     */
+    private static function objectName(NamedObject $object): string
+    {
+        return $object->getObjectName()->toString();
     }
 }
