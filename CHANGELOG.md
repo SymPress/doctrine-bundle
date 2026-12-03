@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9 — 2026-12-03
+
+- Resolve table names through DBAL's public `NamedObject` interface when keeping
+  WordPress tables out of generated schemas, for compatibility with DBAL 4.6.
+
 ## 1.0.8 — 2026-11-28
 
 - Update the locked Symfony components to 8.1.12 for the November 25 security advisories.
