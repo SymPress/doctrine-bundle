@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.10 — 2026-12-18
+
+- Update affected Symfony components in the lock file to 8.1.15. Exclude affected releases of the optional Symfony security integration.
+
 ## 1.0.9 — 2026-12-03
 
 - Resolve table names through DBAL's public `NamedObject` interface when keeping
